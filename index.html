@@ -15,67 +15,86 @@
   html, body { margin:0; height:100%; background:var(--bg); color:var(--text);
                font-family:"Montserrat", system-ui, "Segoe UI", Roboto, sans-serif; overflow:hidden; }
   body { background:radial-gradient(120vh 70vh at 100% 0%, rgba(140,198,63,.16), transparent 60%), var(--bg); }
-  .marke-kopf { font-size:2.4vh; font-weight:800; letter-spacing:.18em; color:var(--blau); margin-bottom:1vh; }
+  .marke-kopf { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:2.1vh; font-weight:800; letter-spacing:.18em; color:var(--blau); margin-bottom:1vh; }
   .marke-kopf span { color:var(--text); font-weight:400; letter-spacing:.08em; margin-left:.8vw; }
   #buehne { height:100vh; padding:2.5vh; display:grid; gap:2vh;
-            grid-template-columns:34fr 66fr; grid-template-rows:1fr auto;
+            grid-template-columns:40fr 60fr; grid-template-rows:1fr auto;
             transition:transform 2s; }
   .karte { background:var(--karte); border:1px solid var(--linie); border-radius:2vh; padding:2.2vh 2.5vh; min-height:0; }
   h2 { margin:0 0 1.2vh; font-size:2.2vh; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--blau); }
   .grau { color:var(--grau); }
 
-  #links { display:grid; grid-template-rows:auto auto 1fr; gap:2vh; min-height:0; }
-  #uhr { font-size:13vh; font-weight:700; line-height:1; font-variant-numeric:tabular-nums; }
-  #datum { font-size:3.4vh; margin-top:1vh; }
+  #links { grid-row:1 / 3; display:grid; grid-template-rows:auto auto 1fr; gap:2vh; min-height:0; }
+  #radar { display:flex; flex-direction:column; min-height:0; overflow:hidden; }
+  #radar .rahmen { flex:1; min-height:0; border-radius:1.2vh; overflow:hidden; background:var(--innen); }
+  #radar iframe { width:100%; height:100%; border:0; display:block; pointer-events:none; }
+  #uhr { font-size:9vh; font-weight:700; line-height:1; font-variant-numeric:tabular-nums; }
+  #datum { font-size:2.8vh; margin-top:.6vh; white-space:nowrap; }
 
-  #wetterjetzt { display:flex; align-items:center; gap:2vw; }
-  #wettersymbol { font-size:8vh; line-height:1; }
-  #wettertemp { font-size:7vh; font-weight:700; }
+  #wetter { display:grid; grid-template-columns:auto 1fr; column-gap:2vw; align-items:center; }
+  #wetter h2 { grid-column:1 / 3; }
+  #wetterjetzt { display:flex; align-items:center; gap:1.2vw; }
+  #wettersymbol { font-size:6vh; line-height:1; }
+  #wettertemp { font-size:5.5vh; font-weight:700; }
   #wettertext { font-size:2.6vh; }
-  #vorschau { display:grid; grid-template-columns:repeat(3,1fr); gap:1vw; margin-top:1.8vh; text-align:center; }
+  #vorschau { display:grid; grid-template-columns:repeat(3,1fr); gap:1vw; margin-top:0; text-align:center; }
   #vorschau div { background:var(--innen); border-radius:1.2vh; padding:1vh 0; font-size:2.4vh; }
-  #vorschau .sym { font-size:4vh; display:block; margin:.4vh 0; }
+  #vorschau .sym { font-size:3vh; display:block; margin:.4vh 0; }
 
   #linkedin { overflow:hidden; display:flex; flex-direction:column; }
   #linkedin .platz { flex:1; display:flex; align-items:center; justify-content:center; text-align:center;
                      border:1px dashed var(--linie); border-radius:1.2vh; font-size:2.4vh; color:var(--grau); padding:2vh; }
   #linkedin iframe { width:100%; height:100%; border:0; }
 
-  #rechts { display:grid; grid-template-rows:auto 1fr; gap:2vh; min-height:0; }
+  #rechts { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr auto; gap:2vh; min-height:0; }
+  #webcam { grid-column:1 / 3; display:flex; flex-direction:column; min-height:0; }
+  #webcam .cam { flex:1; height:auto; min-height:0; }
+  #abfahrten { display:flex; flex-direction:column; min-height:0; overflow:hidden; align-self:end; padding:1.6vh 2.2vh; }
+  #abfahrten h2 { margin-bottom:.6vh; }
+  #abfahrten h2 { display:flex; justify-content:space-between; }
+  #abfahrten h2 span { color:var(--grau); font-weight:400; letter-spacing:0; text-transform:none; }
+  .abf { display:grid; grid-template-columns:auto auto 1fr auto; align-items:center; gap:1vw;
+         font-size:2.6vh; padding:.5vh 0; border-bottom:1px solid var(--linie); font-variant-numeric:tabular-nums; }
+  .abf:last-child { border-bottom:none; }
+  .abf .linie { background:var(--innen); border-radius:.8vh; padding:.2vh .6vw; font-size:2.4vh; font-weight:700; text-align:center; }
+  .abf .ziel { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .abf .gleis { color:var(--grau); font-size:2.4vh; text-align:right; }
+  .abf .knapp { color:var(--orange); }
   #webcam { padding-bottom:1.6vh; }
   #webcam h2 { display:flex; justify-content:space-between; }
   #webcam h2 span { color:var(--grau); font-weight:400; letter-spacing:0; text-transform:none; }
-  .cam { height:24vh; overflow:hidden; border-radius:1.2vh; position:relative; background:var(--innen); }
+  .cam { height:17vh; overflow:hidden; border-radius:1.2vh; position:relative; background:var(--innen); }
   .cam img { position:absolute; top:0; left:0; height:100%; width:auto; max-width:none;
              animation:schwenk var(--dauer, 120s) ease-in-out infinite alternate; }
   @keyframes schwenk { from { transform:translateX(0); } to { transform:translateX(var(--weg, 0px)); } }
   .cam .fehler { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--grau); font-size:2.4vh; }
-  #heimweg { display:flex; flex-direction:column; min-height:0; }
-  #liste { flex:1; display:flex; flex-direction:column; gap:1.4vh; overflow:hidden; }
-  .zeile { display:grid; grid-template-columns:1fr auto; align-items:center; gap:2vw;
-           background:var(--innen); border-radius:1.4vh; padding:1.6vh 2vw; border-left:.8vh solid var(--gruen); }
+  #heimweg { display:flex; flex-direction:column; min-height:0; align-self:stretch; }
+  #liste { display:flex; flex-direction:column; gap:1.4vh; overflow:hidden; }
+  .zeile { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:2vw;
+           background:var(--innen); border-radius:1.4vh; padding:1.3vh 1.4vw; border-left:.8vh solid var(--gruen); }
   .zeile.orange { border-left-color:var(--orange); }
   .zeile.rot { border-left-color:var(--rot); }
   .zeile.zug { border-left-color:var(--blau); }
-  .name { font-size:4.2vh; font-weight:700; }
-  .detail { font-size:2.5vh; color:var(--grau); margin-top:.3vh; }
-  .zeit { font-size:5.6vh; font-weight:700; font-variant-numeric:tabular-nums; text-align:right; }
+  .name { font-size:3.6vh; font-weight:700; white-space:nowrap; }
+  .detail { font-size:2.3vh; color:var(--grau); margin-top:.3vh; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .zeit { white-space:nowrap; font-size:4.2vh; font-weight:700; font-variant-numeric:tabular-nums; text-align:right; }
   .zugzeit { font-size:3.4vh; font-weight:600; text-align:right; line-height:1.35; font-variant-numeric:tabular-nums; }
   .versp { color:var(--orange); }
   #stand { font-size:2.2vh; margin-top:1.2vh; }
 
-  #unten { grid-column:1 / 3; display:grid; grid-template-columns:34fr 66fr; gap:2vh; }
-  #radio { display:flex; align-items:center; gap:2vw; }
+  #unten { grid-column:2; display:grid; grid-template-columns:1fr auto; gap:2vh; }
+  #radio { display:flex; align-items:center; gap:1.2vw; padding:1.4vh 2vh; }
   #radio h2 { margin:0; }
-  .knopf { font:inherit; font-size:3vh; padding:1.2vh 2.4vw; border-radius:1.2vh; border:none;
+  .knopf { white-space:nowrap; font:inherit; font-size:3vh; padding:1.2vh 2.4vw; border-radius:1.2vh; border:none;
            background:#2a3140; color:var(--text); cursor:pointer; }
   .knopf.aktiv { background:var(--blau); color:#08140d; font-weight:700; }
   .knopf:focus { outline:.5vh solid #fff; outline-offset:.4vh; }
   #radiostatus { font-size:2.4vh; }
-  #news h2 { margin-bottom:.8vh; }
-  #schlagzeile { font-size:3.2vh; line-height:1.3; transition:opacity .6s; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .marke { background:var(--blau); color:#08140d; border-radius:.8vh; padding:.2vh .8vh; font-size:2.4vh; font-weight:700; margin-right:1vw; }
-  #newsinfo { font-size:2vh; margin-top:.6vh; }
+  #news { min-width:0; padding:1.4vh 2vh; }
+  #news h2 { margin-bottom:.5vh; font-size:1.8vh; }
+  #schlagzeile { font-size:2.4vh; line-height:1.3; transition:opacity .6s; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .marke { background:var(--blau); color:#08140d; border-radius:.8vh; padding:.2vh .8vh; font-size:1.9vh; font-weight:700; margin-right:1vw; }
+  #newsinfo { font-size:1.7vh; margin-top:.6vh; }
 </style>
 </head>
 <body>
@@ -95,11 +114,9 @@
       </div>
       <div id="vorschau"></div>
     </div>
-    <div class="karte" id="linkedin">
-      <h2>Neu auf LinkedIn</h2>
-      <!-- Hier den Einbettungscode vom Widget-Dienst (SociableKIT / Elfsight) einfügen
-           und den Platzhalter darunter löschen -->
-      <div class="platz">Platzhalter: Hier erscheint der neuste LinkedIn-Beitrag, sobald der Widget-Code eingefügt ist.</div>
+    <div class="karte" id="radar">
+      <h2>Regenradar</h2>
+      <div class="rahmen"><iframe id="radarframe" title="Regenradar" loading="lazy"></iframe></div>
     </div>
   </div>
 
@@ -113,18 +130,24 @@
       <div id="liste"></div>
       <div id="stand" class="grau"></div>
     </div>
+    <div class="karte" id="abfahrten">
+      <h2>Abfahrten Oensingen</h2>
+      <div id="abfliste"></div>
+      <div id="abfstand" class="grau" style="font-size:1.8vh;margin-top:.6vh"></div>
+    </div>
   </div>
 
   <div id="unten">
-    <div class="karte" id="radio">
-      <h2>Radio</h2>
-      <button class="knopf" id="srf3">SRF 3</button>
-      <div id="radiostatus" class="grau">Aus</div>
-    </div>
     <div class="karte" id="news">
       <h2>Solar-News</h2>
       <div id="schlagzeile">…</div>
       <div id="newsinfo" class="grau"></div>
+    </div>
+    <div class="karte" id="radio">
+      <h2>Radio</h2>
+      <button class="knopf" id="srf3">SRF 3</button>
+      <div id="radiostatus" class="grau">Aus</div>
+      <button class="knopf" id="vollbild" style="margin-left:auto">⛶ Vollbild</button>
     </div>
   </div>
 
@@ -141,7 +164,7 @@ const TOMTOM_KEY = "abIdhM3qxUqcKE72eFYY8W4McK6I2zF4";
 const MITARBEITER = [
   { name: "Mirco",    ort: "2575 Hagneck" },
   { name: "Max",      ort: "3422 Kirchberg BE" },
-  { name: "Gabriela", ort: "Thalwil", bahnhof: "Thalwil" },
+  // { name: "Gabriela", ort: "Thalwil", bahnhof: "Thalwil" },
   // Wohnort ergänzen und die zwei Schrägstriche am Zeilenanfang löschen:
   // { name: "Manuel",  ort: "" },
   // { name: "Nico",    ort: "" },
@@ -225,7 +248,7 @@ async function autoZeile(m) {
   const stau = Math.round((s.trafficDelayInSeconds || 0) / 60);
   const km = Math.round(s.lengthInMeters / 1000);
   const klasse = stau >= 10 ? "rot" : stau >= 3 ? "orange" : "";
-  const info = stau >= 1 ? "+" + stau + " min Verkehr" : "freie Fahrt";
+  const info = stau >= 1 ? "+" + stau + "' Stau" : "freie Fahrt";
   return `<div class="zeile ${klasse}"><div><div class="name">🚗 ${esc(m.name)}</div>` +
          `<div class="detail">${km} km · ${info}</div></div><div class="zeit">${min} min</div></div>`;
 }
@@ -310,6 +333,43 @@ function newsZeigen() {
   }, 600);
 }
 
+// ===== Abfahrten Bahnhof Oensingen (nur Züge, die man zu Fuss noch erreicht) =====
+async function abfahrten() {
+  try {
+    const url = "https://transport.opendata.ch/v1/stationboard?station=" + encodeURIComponent(BAHNHOF_BUERO) + "&limit=15";
+    const j = await (await fetch(url)).json();
+    const frueheste = Date.now() + FUSSWEG_MIN * 60000;
+    const liste = (j.stationboard || []).map(z => {
+      const plan = new Date(z.stop.departure);
+      const versp = z.stop.delay || 0;
+      return { plan, versp, ab: plan.getTime() + versp * 60000,
+               linie: (z.category || "") + (z.number && !/^\d{4,}$/.test(z.number) ? z.number : ""),
+               ziel: z.to, gleis: z.stop.platform || "" };
+    }).filter(z => z.ab >= frueheste).slice(0, 3);
+    if (!liste.length) throw new Error();
+    $("abfliste").innerHTML = liste.map(z => {
+      const minBis = Math.round((z.ab - Date.now()) / 60000);
+      const knapp = minBis <= FUSSWEG_MIN + 3 ? " knapp" : "";
+      const versp = z.versp ? ` <span class="versp">+${z.versp}'</span>` : "";
+      return `<div class="abf"><div class="${knapp}">${hhmm(z.plan)}${versp}</div>` +
+             `<div class="linie">${esc(z.linie)}</div><div class="ziel">${esc(z.ziel)}</div>` +
+             `<div class="gleis">${z.gleis ? "Gl. " + esc(z.gleis) : ""}</div></div>`;
+    }).join("");
+    $("abfstand").textContent = "inkl. " + FUSSWEG_MIN + " min Fussweg · Stand " + hhmm(new Date());
+  } catch (e) { $("abfliste").innerHTML = '<div class="grau">Fahrplan nicht verfügbar</div>'; }
+}
+
+// ===== Regenradar (Windy, Region Oensingen; läuft als Animation, alle 30 Min neu geladen) =====
+function radar() {
+  const q = new URLSearchParams({
+    lat: BUERO.lat, lon: BUERO.lon, detailLat: BUERO.lat, detailLon: BUERO.lon,
+    zoom: 8, level: "surface", overlay: "radar", product: "radar", menu: "", message: "true",
+    marker: "true", calendar: "now", pressure: "", type: "map", location: "coordinates", detail: "",
+    metricWind: "km/h", metricTemp: "°C", radarRange: "-1"
+  });
+  $("radarframe").src = "https://embed.windy.com/embed2.html?" + q + "&t=" + Date.now();
+}
+
 // ===== Webcam Roggenberg (Roundshot-Panorama, schwenkt langsam hin und her) =====
 const WEBCAM_BILD = "https://roggenberg.roundshot.com/cams/22/thumbnail";
 function webcam() {
@@ -342,11 +402,33 @@ function nachtsNeuladen() {
 uhr(); setInterval(uhr, 1000);
 wetter(); setInterval(wetter, 15 * 60000);
 webcam(); setInterval(webcam, 10 * 60000);
+abfahrten(); setInterval(abfahrten, 2 * 60000);
+radar(); setInterval(radar, 30 * 60000);
 heimwegPlan(true); setInterval(() => heimwegPlan(false), 60000);
 newsLaden(); setInterval(newsLaden, 30 * 60000); setInterval(newsZeigen, 20000);
 setInterval(verschieben, 5 * 60000);
 setInterval(nachtsNeuladen, 60000);
-$("srf3").focus();
+// ===== Vollbild (blendet die Adresszeile aus) =====
+function istVoll() { return document.fullscreenElement || document.webkitFullscreenElement; }
+function vollbildAn() {
+  const el = document.documentElement, f = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (f && !istVoll()) { try { const p = f.call(el); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+}
+function vollbildAus() {
+  const f = document.exitFullscreen || document.webkitExitFullscreen;
+  if (f && istVoll()) f.call(document);
+}
+function vollbildKnopf() {
+  const b = $("vollbild");
+  b.style.display = istVoll() ? "none" : "";   // im Vollbild ausgeblendet
+}
+$("vollbild").onclick = (e) => { e.stopPropagation(); istVoll() ? vollbildAus() : vollbildAn(); };
+document.addEventListener("fullscreenchange", vollbildKnopf);
+document.addEventListener("webkitfullscreenchange", vollbildKnopf);
+// Jeder erste Tastendruck auf der Fernbedienung (OK) schaltet ebenfalls auf Vollbild
+document.addEventListener("keydown", (e) => { if (e.key === "Enter" && !istVoll() && document.activeElement !== $("srf3")) vollbildAn(); });
+
+$("vollbild").focus();   // beim Start ist der Vollbild-Knopf angewählt: einmal OK drücken
 </script>
 </body>
 </html>
